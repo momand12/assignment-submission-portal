@@ -86,3 +86,6 @@ def test_home_page_shows_form_and_empty_list(client):
     assert response.status_code == 200
     assert "Assignment Submission Portal" in page
     assert "No submissions yet." in page
+
+    def test_intentional_failure():
+    assert False, "Intentional failure for Task 6 Figure 11"
