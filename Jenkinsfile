@@ -1,7 +1,7 @@
 pipeline {
     agent any
 
-environment {
+    environment {
         IMAGE_NAME    = 'submission-portal'
         IMAGE_TAG     = "${env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : 'latest'}"
         PATH          = "C:\\Users\\Usman's Pc\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
@@ -30,13 +30,13 @@ environment {
 
         stage('Test with Compose') {
             steps {
-                bat "set IMAGE_TAG=${IMAGE_TAG} && docker compose run --rm test"
+                bat 'docker compose run --rm test'
             }
         }
 
         stage('Deploy') {
             steps {
-                bat "set IMAGE_TAG=${IMAGE_TAG} && docker compose up -d --no-build portal"
+                bat 'docker compose up -d --no-build portal'
             }
         }
 
