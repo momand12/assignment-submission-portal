@@ -2,10 +2,11 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME    = 'submission-portal'
-        IMAGE_TAG     = "${env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : 'latest'}"
-        PATH          = "C:\\Users\\Usman's Pc\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
-        DOCKER_CONFIG = "C:\\Users\\Usman's Pc\\.docker"
+        DOCKERHUB_USER = 'hamadkhanmomand'
+        IMAGE_NAME     = 'submission-portal'
+        IMAGE_TAG      = "${env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : 'latest'}"
+        PATH           = "C:\\Users\\Usman's Pc\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+        DOCKER_CONFIG  = "C:\\Users\\Usman's Pc\\.docker"
     }
 
     stages {
@@ -31,6 +32,19 @@ pipeline {
         stage('Test with Compose') {
             steps {
                 bat 'docker compose run --rm test'
+            }
+        }
+
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+                    bat "echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin"
+                    bat "docker tag ${IMAGE_NAME}:${IMAGE_TAG} ${DOCKERHUB_USER}/${IMAGE_NAME}:${IMAGE_TAG}"
+                    bat "docker tag ${IMAGE_NAME}:${IMAGE_TAG} ${DOCKERHUB_USER}/${IMAGE_NAME}:latest"
+                    bat "docker push ${DOCKERHUB_USER}/${IMAGE_NAME}:${IMAGE_TAG}"
+                    bat "docker push ${DOCKERHUB_USER}/${IMAGE_NAME}:latest"
+                    bat "docker logout"
+                }
             }
         }
 
