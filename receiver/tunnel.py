@@ -1,4 +1,4 @@
-"""Start the ngrok tunnel: https://<my static domain>  ->  http://localhost:5050
+"""Start the ngrok tunnel: https://<my static domain>  ->  http://localhost:8080
 
 Uses ngrok's official Python package (pip install ngrok) instead of ngrok.exe,
 because Windows Defender blocks ngrok.exe on this laptop and the old version
@@ -17,7 +17,7 @@ from datetime import datetime
 import ngrok
 
 DOMAIN = "prelaunch-helpline-busybody.ngrok-free.dev"
-LOCAL_PORT = 5050
+LOCAL_PORT = 8080
 CONFIG_FILE = os.path.join(os.environ.get("LOCALAPPDATA", ""), "ngrok", "ngrok.yml")
 
 
