@@ -15,7 +15,9 @@ from flask import Flask, redirect, render_template, request, url_for
 app = Flask(__name__)
 
 # Where submissions are saved. Tests change this to a temporary file.
-app.config["DATA_FILE"] = os.path.join(os.path.dirname(__file__), "submissions.json")
+DATA_DIR = os.environ.get("DATA_DIR", os.path.join(os.path.dirname(__file__), "data"))
+os.makedirs(DATA_DIR, exist_ok=True)
+app.config["DATA_FILE"] = os.path.join(DATA_DIR, "submissions.json")
 
 # The four form fields and their labels (used in validation messages).
 FIELDS = {
@@ -93,4 +95,5 @@ def index():
 
 
 if __name__ == "__main__":
-    app.run(port=5000, debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
