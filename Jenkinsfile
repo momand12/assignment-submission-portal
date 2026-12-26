@@ -4,7 +4,7 @@ pipeline {
 environment {
         IMAGE_NAME = 'submission-portal'
         IMAGE_TAG  = "${env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : 'latest'}"
-        PATH       = "C:\Users\Usman's Pc\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe;${env.PATH}"
+        PATH       = "C:\\Users\\Usman's Pc\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
     stages {
