@@ -2,9 +2,10 @@ pipeline {
     agent any
 
 environment {
-        IMAGE_NAME = 'submission-portal'
-        IMAGE_TAG  = "${env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : 'latest'}"
-        PATH       = "C:\\Users\\Usman's Pc\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+        IMAGE_NAME    = 'submission-portal'
+        IMAGE_TAG     = "${env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : 'latest'}"
+        PATH          = "C:\\Users\\Usman's Pc\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+        DOCKER_CONFIG = "C:\\Users\\Usman's Pc\\.docker"
     }
 
     stages {
