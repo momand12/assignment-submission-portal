@@ -21,7 +21,7 @@ app.config["DATA_FILE"] = os.path.join(DATA_DIR, "submissions.json")
 
 # The four form fields and their labels (used in validation messages).
 FIELDS = {
-    "name": "Name",
+    "name": "Name name",
     "registration_number": "Registration number",
     "assignment_title": "Assignment title",
     "submission_url": "Submission URL",
