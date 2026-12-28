@@ -90,7 +90,7 @@ def index():
         error=None,
         form={},
         saved=request.args.get("saved") == "1",
-        submissions=load_(),
+        submissions=load_submissions(),
     )
 
 
